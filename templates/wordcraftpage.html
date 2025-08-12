@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WordCraft</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      color: #222;
+      margin: 20px;
+    }
+    .container {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .word-list {
+      height: 400px;
+      max-height: 400px;
+      width: 20vw !important;
+      max-width: 20vw !important;
+      color: #ced4da;
+      overflow-y: auto;
+      border: 0.8px solid #ccc;
+      padding: 10px;
+      box-sizing: border-box;
+      white-space: pre-line;
+    }
+    .craft-box {
+      flex: 0 0 300px;
+      text-align: center;
+      padding: 10px;
+      border: 0px solid #ccc;
+      border-radius: 8px;
+    }
+    input[type="text"] {
+      width: 80%;
+      padding: 8px;
+      font-size: 1rem;
+      margin: 8px 0;
+      border: 2px solid #aaa;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus {
+      border-color: #007BFF;
+      box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      margin-top: 10px;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .flash-popup {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      min-width: 250px;
+      padding: 15px 20px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      color: white;
+      font-weight: bold;
+      z-index: 9999; /* topmost layer */
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .flash-info    { background-color: #007BFF; }
+    .flash-success { background-color: #28A745; }
+    .flash-warning { background-color: #FFC107; color: #212529; }
+    .flash-danger  { background-color: #DC3545; }
+
+    .flash-close {
+      float: right;
+      font-weight: bold;
+      cursor: pointer;
+      padding-left: 10px;
+    }
+    h2 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+    }
+    .clickable-word {
+      cursor: pointer;
+      font-family: 'SV', sans-serif;
+      font-size: 1.5em;
+    }
+    .clickable-word:hover {
+      background-color: #333;
+    }
+
+    /* ---------- Portrait layout: lists stacked left, craft box on right ---------- */
+    @media (max-aspect-ratio: 1/1), (orientation: portrait) {
+      .container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px; /* left grows, right fixed */
+        grid-template-rows: auto auto;               /* two rows for the lists */
+        grid-template-areas:
+          "starter craft"
+          "crafted craft";
+        align-items: start;
+        gap: 1rem 2rem;  /* row gap, column gap */
+      }
+
+      .starter-col { grid-area: starter; }
+      .crafted-col { grid-area: crafted; }
+      .craft-box   { grid-area: craft; align-self: start; }
+
+      /* Let lists span the full width of the left column in portrait */
+      .word-list {
+        width: 100% !important;
+        max-width: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1 style="text-align:center;">WordCraft</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash-popup flash-{{ category }}">
+            <span class="flash-close" onclick="this.parentElement.remove();">&times;</span>
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+{% endwith %}
+
+<div class="container">
+
+  <div class="starter-col">
+    <h2 style="text-align:center;">Starter Words</h2>
+    <div class="word-list" id="starter-words">
+      {% for word in starter_words %}
+      <div class="clickable-word" data-word="{{ word }}">- {{ word }}</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="craft-box">
+    <form method="post">
+      <input type="text" name="word_one" value="{{ word_one }}" placeholder="Word 1" required><br>
+      <div style="font-size: 1.5rem; margin: 5px 0; color: #ced4da;">+</div>
+      <input type="text" name="word_two" value="{{ word_two }}" placeholder="Word 2" required><br>
+      <button type="submit">Craft</button>
+    </form>
+
+    {% if new_word %}
+    <h3 style="margin-top:1rem;">New word: {{ new_word }}</h3>
+    {% endif %}
+  </div>
+
+  <div class="crafted-col">
+    <h2 style="text-align:center;">Words Crafted ({{ total }})</h2>
+    <div class="word-list" id="crafted-words">
+      {% if words_crafted %}
+        {% for word in words_crafted %}
+        <div class="clickable-word" data-word="{{ word }}">- {{ word }}</div>
+        {% endfor %}
+      {% else %}
+        <div>None yet.</div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.clickable-word').forEach(el => {
+    el.addEventListener('click', () => {
+      const word = el.getAttribute('data-word');
+      const input1 = document.querySelector('input[name="word_one"]');
+      const input2 = document.querySelector('input[name="word_two"]');
+
+      if (!input1.value) {
+        input1.value = word;
+      } else if (!input2.value) {
+        input2.value = word;
+      } else {
+        input1.value = word;  // overwrite first if both filled
+        input2.value = '';
+      }
+    });
+  });
+</script>
+</body>
+</html>

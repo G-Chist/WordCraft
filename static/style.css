@@ -1,0 +1,363 @@
+/* General styles */
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #212529;
+  flex-direction: column; /* Ensures stacked layout */
+  animation-name: BgChange;
+  animation-duration: 1s;
+}
+
+/* Radio Button Styles */
+input[type="radio"] {
+  appearance: none; /* Removes default radio button styling */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 2em; /* Set the size of the radio button */
+  height: 2em; /* Set the size of the radio button */
+  border-radius: 50%; /* Makes the button round */
+  border: 2px solid #ced4da; /* Border color consistent with h3 text */
+  background-color: transparent; /* Transparent background */
+  position: relative; /* Position relative to use pseudo-elements */
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: all 0.3s ease; /* Smooth transition on hover */
+  margin-right: 1em; /* Space between the radio button and label */
+}
+
+/* When radio button is checked */
+input[type="radio"]:checked {
+  background-color: #ced4da; /* Light gray background color when checked */
+  border-color: #495057; /* Darker border when checked */
+}
+
+/* Circle inside the radio button */
+input[type="radio"]:checked::before {
+  content: ''; /* Create an inner circle when checked */
+  position: absolute;
+  top: 25%; /* Align in the center */
+  left: 25%; /* Align in the center */
+  width: 50%; /* Size of the inner circle */
+  height: 50%; /* Size of the inner circle */
+  background-color: #212529; /* Dark background for the inner circle */
+  border-radius: 50%; /* Round shape for inner circle */
+  transition: all 0.3s ease;
+}
+
+/* Hover effect for the radio button */
+input[type="radio"]:hover {
+  background-color: #495057; /* Darker background color on hover */
+  border-color: #ced4da; /* Light border color on hover */
+}
+
+/* Label styling */
+label {
+  font-family: 'SV', sans-serif; /* Same font as h3 */
+  font-size: 1.7rem; /* Same size as h3 */
+  color: #ced4da; /* Same color as h3 text */
+  margin-left: 0.5em; /* Space between radio button and label */
+  transition: all 0.3s ease; /* Smooth transition */
+}
+
+/* Hover effect for label */
+label:hover {
+  color: #495057; /* Darker text on hover */
+}
+
+/* Submit Button Styles */
+button[type="submit"] {
+  background-color: #495057; /* Dark background color */
+  color: #ced4da; /* Light text color */
+  font-family: 'SV', sans-serif; /* Same font as h3 and labels */
+  font-size: 1.7rem; /* Same font size as h3 */
+  padding: 1em 2em; /* Add padding for a larger clickable area */
+  border: none; /* Remove default button border */
+  border-radius: 5px; /* Slightly rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transitions for hover effects */
+  display: block; /* Block display to center the button */
+  margin: 2vw auto; /* Center horizontally with auto margins */
+}
+
+/* Hover effect for the submit button */
+button[type="submit"]:hover {
+  background-color: #ced4da; /* Lighten the background color on hover */
+  color: #212529; /* Darken the text color on hover */
+  transform: scale(1.05); /* Slightly enlarge the button on hover */
+}
+
+
+.homepage {
+    height: 100vh;
+}
+
+.invisible {
+    opacity: 0%;
+}
+
+/* Label styles */
+h1 {
+  color: #ced4da;
+  font-family: 'Terminal', sans-serif;
+  font-size: clamp(1rem, 5vw, 3rem); /* Adapts to viewport size */
+  margin-bottom: 5vw; /* Space between the label and circles */
+  animation-name: FadeIn;
+  animation-duration: 1s;
+}
+
+h2 {
+  color: #ced4da;
+  font-family: 'SV', sans-serif;
+  font-size: 2.1rem; /* Adjust size */
+  margin-bottom: 2vw; /* Space between the label and circles */
+  animation-name: FadeIn;
+  animation-duration: 1s;
+}
+
+h3 {
+  color: #ced4da;
+  font-family: 'SV', sans-serif;
+  font-size: 1.7rem; /* Adjust size */
+  margin-bottom: 2vw; /* Space between the label and circles */
+  animation-name: FadeIn;
+  animation-duration: 1s;
+  line-height: 1.55;
+}
+
+pre {
+  line-height: 1.15;
+}
+
+h4 {
+  color: #ced4da;
+  font-family: 'SV', sans-serif;
+  font-size: 1.5rem; /* Adjust size */
+  margin-bottom: 2vw; /* Space between the label and circles */
+  animation-name: FadeIn;
+  animation-duration: 1s;
+  line-height: 1.55;
+  display: inline-block;
+}
+
+.progress {
+  position: relative;
+  display: inline-block;
+  width: 30%;
+  height: 2rem;
+  font: bold 1.5rem/2rem SV;
+  color: #000000 !important; /* text color */
+  background: #646e78 /* light gray */;
+  border: none;
+  overflow: hidden; /* Prevent overflow */
+}
+
+.progress>div {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  padding-left: 1rem;
+  background:  #ced4da;
+  color: #000000 !important; /* text color */
+}
+
+.references-list>li {
+  font: bold 1.5rem SV;
+  color: #ced4da !important;
+}
+
+.reference-link {
+  color: #a3bed9 !important; /* Pale blue */
+  transition: all 0.3s ease; /* Smooth transition */
+}
+
+.reference-link:hover {
+  color: #d9a3aa !important; /* Salmon? */
+  transition: all 0.3s ease; /* Smooth transition */
+}
+
+@font-face {
+  font-family: 'Terminal';
+  src: url('Terminal.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'SV';
+  src: url('SVBasicManual.ttf') format('truetype');
+}
+
+.logo {
+    width: 15vw;
+    opacity: 100%;
+}
+
+/* Hover state: Change opacity */
+.logo:hover {
+  opacity: 50%;
+  transition: 0.3s;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Center vertically */
+  width: 90vw;
+}
+
+.circle-container {
+  display: flex;
+  justify-content: space-between;
+  width: 100vw; /* Ensure container spans full width */
+}
+
+.text-container {
+  display: flex;
+  flex-direction: column; /* Stack items vertically */
+  width: 90vw; /* Ensure container spans 90% of width */
+  text-align: justify;
+}
+
+.text-container.right {
+    text-align: justify;
+    width: 60vw;
+}
+
+.text-container.left {
+    text-align: left;
+}
+
+.question-container {
+  display: flex;
+  justify-content: space-between;
+  width: 95vw;
+}
+
+.project-link {
+  text-decoration: underline;  /* Enable underline */
+  text-decoration-color: #ced4da !important;
+  color: #ced4da !important;
+}
+
+.project-text {
+  margin-left: 3vw;
+  text-align: justify;
+}
+
+.bio-text {
+  margin-left: 3vw;
+  text-align: justify;
+}
+
+.project-link:visited {
+  color: #ced4da !important; /* Same as unvisited to disable purple */
+}
+
+.project-link:active {
+  color: #ced4da !important;
+}
+
+.toggleLink {
+  text-decoration: none;
+  color: #ced4da;
+}
+
+.hidden {
+  display: none;
+}
+
+.inline-h2 {
+  display: inline-block;
+}
+
+/* Individual circles */
+.circle {
+  width: 20vw;
+  height: 20vw;
+  margin: 5vh 5vw;
+  background-color: #343a40;
+  border-radius: 50%;
+  transition: transform 0.5s ease-in-out, z-index 0.5s ease-in-out, background-color 0.3s ease-in-out; /* Smooth transformation and hover effect */
+  cursor: pointer; /* Pointer cursor on hover */
+  transform-origin: center center; /* Set the transform origin to the circle's center */
+  position: relative; /* Needed for z-index manipulation */
+  z-index: 1;
+
+  /* Text styles */
+  display: flex; /* Flexbox for centering */
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  font-size: 2.4vw; /* Text size relative to viewport width */
+  color: white; /* Text color */
+  font-family: 'Terminal', sans-serif;
+  text-align: center; /* Ensure text stays centered */
+  animation-name: FadeIn;
+  animation-duration: 1s;
+}
+
+/* Hover state: Change color */
+.circle:hover {
+  background-color: #495057; /* Change color on hover */
+  font-size: 2.5vw; /* Increase text size */
+  transition: 0.3s;
+}
+
+/* Background moving circle */
+.background-circle {
+    position: absolute;
+    top: 50%; /* Center vertically */
+    left: -100px; /* Start off-screen */
+    width: min(10vw, 10vh);  /* Takes the smaller value */
+    height: min(10vw, 10vh);
+    background-color: rgba(168, 168, 168, 0.3); /* Gray with transparency */
+    border-radius: 50%;
+    z-index: -1; /* Moves behind other content */
+    animation: sweep 60s linear alternate;
+}
+
+/* Complex sweeping animation */
+@keyframes sweep {
+    0%   { top: 0; left: 0; }
+    15%  { top: 10vh; left: 90vw; }
+    30%  { top: 20vh; left: 10vw; }
+    45%  { top: 30vh; left: 90vw; }
+    60%  { top: 50vh; left: 10vw; }
+    75%  { top: 70vh; left: 90vw; }
+    90%  { top: 85vh; left: 10vw; }
+    100% { top: 100vh; left: 50vw; } /* Ends near the bottom center */
+}
+
+/* Flickering character (cursor effect) */
+.cursor {
+  height: 1em; /* Match line height */
+  animation: flicker 2s infinite; /* Apply flicker animation */
+}
+
+/* Flicker animation */
+@keyframes flicker {
+  0%, 49% {
+    opacity: 1; /* Cursor visible */
+  }
+  50%, 100% {
+    opacity: 0; /* Cursor invisible */
+  }
+}
+
+/* Appearing on the screen */
+@keyframes FadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Gradual background color change */
+@keyframes BgChange {
+  0% {
+    background-color: #000000;
+  }
+  100% {
+    background-color: #212529;
+  }
+}
