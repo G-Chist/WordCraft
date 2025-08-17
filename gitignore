@@ -1,0 +1,4 @@
+*.ann
+*.pkl
+*.txt
+__pycache__/
